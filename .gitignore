@@ -1,0 +1,12 @@
+.idea/
+cmake-build-*/
+build/
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+*.log

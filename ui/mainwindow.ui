@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>887</width>
+    <height>716</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="iblTitle">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>10</y>
+      <width>271</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Cascadia Code SemiBold</family>
+      <pointsize>20</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Cash Manager 2.0</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="tableTransactions">
+    <property name="geometry">
+     <rect>
+      <x>100</x>
+      <y>310</y>
+      <width>401</width>
+      <height>192</height>
+     </rect>
+    </property>
+    <column>
+     <property name="text">
+      <string>Descrição</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Tipo</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Valor</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Data</string>
+     </property>
+    </column>
+   </widget>
+   <widget class="QWidget" name="">
+    <property name="geometry">
+     <rect>
+      <x>110</x>
+      <y>140</y>
+      <width>641</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QFrame" name="frameBalance">
+       <property name="styleSheet">
+        <string notr="true">QFrame#frameBalance {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}</string>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::Shape::StyledPanel</enum>
+       </property>
+       <property name="frameShadow">
+        <enum>QFrame::Shadow::Raised</enum>
+       </property>
+       <widget class="QWidget" name="">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>10</y>
+          <width>105</width>
+          <height>65</height>
+         </rect>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout">
+         <item>
+          <widget class="QLabel" name="iblBalanceTitle">
+           <property name="styleSheet">
+            <string notr="true">color: #60A5FA;
+font-size: 10pt;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Saldo Total</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblBalanceValue">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #60A5FA;
+font-size: 22pt;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>R$ 0,00</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="frameIncome">
+       <property name="styleSheet">
+        <string notr="true">QFrame#frameIncome {
+    background-color: #142C28;
+    border: 1px solid #245B49;
+    border-radius: 12px;
+}</string>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::Shape::StyledPanel</enum>
+       </property>
+       <property name="frameShadow">
+        <enum>QFrame::Shadow::Raised</enum>
+       </property>
+       <widget class="QWidget" name="">
+        <property name="geometry">
+         <rect>
+          <x>12</x>
+          <y>12</y>
+          <width>105</width>
+          <height>63</height>
+         </rect>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_3">
+         <item>
+          <widget class="QLabel" name="iblIncomeTitle">
+           <property name="styleSheet">
+            <string notr="true">color: #34D399;
+font-size: 10pt;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Receitas</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblIncomeValue">
+           <property name="styleSheet">
+            <string notr="true">color: #34D399;
+font-size: 22pt;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>R$ 0,00</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="frameExpense">
+       <property name="styleSheet">
+        <string notr="true">QFrame#frameExpense {
+    background-color: #302126;
+    border: 1px solid #63343D;
+    border-radius: 12px;
+}</string>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::Shape::StyledPanel</enum>
+       </property>
+       <property name="frameShadow">
+        <enum>QFrame::Shadow::Raised</enum>
+       </property>
+       <widget class="QWidget" name="">
+        <property name="geometry">
+         <rect>
+          <x>21</x>
+          <y>11</y>
+          <width>105</width>
+          <height>63</height>
+         </rect>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QLabel" name="iblExpenseTitle">
+           <property name="styleSheet">
+            <string notr="true">color: #FB7185;
+font-size: 10pt;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Despesas</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblExpenseValue">
+           <property name="styleSheet">
+            <string notr="true">color: #FB7185;
+font-size: 22pt;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>R$ 0,00</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <zorder>iblTitle</zorder>
+   <zorder>frameBalance</zorder>
+   <zorder>frameIncome</zorder>
+   <zorder>frameExpense</zorder>
+   <zorder>tableTransactions</zorder>
+   <zorder>frameBalance</zorder>
+   <zorder>frameIncome</zorder>
+   <zorder>frameExpense</zorder>
+   <zorder>iblBalanceTitle</zorder>
+   <zorder>lblBalanceValue</zorder>
+  </widget>
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
