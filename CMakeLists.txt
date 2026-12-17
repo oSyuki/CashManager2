@@ -14,7 +14,11 @@ qt_add_executable(CashManager2
         main.cpp
         MainWindow.cpp
         MainWindow.h
+        Transaction.h
+        TransactionDialog.cpp
+        TransactionDialog.h
         ui/mainwindow.ui
+        ui/TransactionDialog.ui
 )
 
 set_target_properties(CashManager2 PROPERTIES

@@ -3,6 +3,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <string>
+#include "Transaction.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,6 +21,15 @@ public:
 
 private:
     Ui::MainWindow *ui;
+
+    void handleAddTransaction();
+
+    void addTransaction(
+        const std::string& description,
+        TransactionType type,
+        double amount,
+        const std::string& date
+    );
 };
 
 #endif

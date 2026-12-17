@@ -3,12 +3,17 @@
 
 #include <string>
 
+enum class TransactionType {
+    Income,
+    Expense
+};
+
 class Transaction {
 private:
     int id;
     std::string description;
     double amount;
-    int type;
+    TransactionType type;
 
 public:
     void setId(int id) {
