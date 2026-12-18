@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>487</height>
+    <height>495</height>
    </rect>
   </property>
   <property name="font">
@@ -19,6 +19,50 @@
   </property>
   <property name="windowTitle">
    <string>Nova Transação</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #0F172A;
+    color: #E2E8F0;
+}
+
+QLineEdit, QComboBox, QDoubleSpinBox, QDateEdit {
+    background-color: #1E293B;
+    color: #E2E8F0;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 10pt;
+}
+
+QLineEdit:focus, QComboBox:focus,
+QDoubleSpinBox:focus, QDateEdit:focus {
+    border: 1px solid #60A5FA;
+}
+
+QLabel {
+    color: #94A3B8;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #3B82F6;
+}
+
+QPushButton:pressed {
+    background-color: #1D4ED8;
+}</string>
   </property>
   <widget class="QWidget" name="">
    <property name="geometry">
@@ -49,8 +93,7 @@
      <widget class="QLabel" name="LblTittle">
       <property name="font">
        <font>
-        <pointsize>22</pointsize>
-        <italic>false</italic>
+        <pointsize>10</pointsize>
         <bold>true</bold>
        </font>
       </property>
@@ -77,10 +120,13 @@
      <widget class="QLineEdit" name="txtDescription">
       <property name="font">
        <font>
-        <pointsize>9</pointsize>
+        <pointsize>10</pointsize>
         <italic>false</italic>
         <bold>false</bold>
        </font>
+      </property>
+      <property name="text">
+       <string/>
       </property>
       <property name="placeholderText">
        <string>Ex.: Salário, Mercado, Aluguel...</string>
@@ -91,7 +137,7 @@
      <widget class="QLabel" name="lblType">
       <property name="font">
        <font>
-        <pointsize>9</pointsize>
+        <pointsize>10</pointsize>
         <italic>false</italic>
         <bold>true</bold>
        </font>
@@ -119,8 +165,7 @@
      <widget class="QLabel" name="lblAmount">
       <property name="font">
        <font>
-        <pointsize>9</pointsize>
-        <italic>false</italic>
+        <pointsize>10</pointsize>
         <bold>true</bold>
        </font>
       </property>
@@ -146,8 +191,7 @@
      <widget class="QLabel" name="lblDate">
       <property name="font">
        <font>
-        <pointsize>9</pointsize>
-        <italic>false</italic>
+        <pointsize>10</pointsize>
         <bold>true</bold>
        </font>
       </property>

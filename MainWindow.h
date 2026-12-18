@@ -4,7 +4,9 @@
 
 #include <QMainWindow>
 #include <string>
+
 #include "Transaction.h"
+#include "TransactionDialog.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -22,6 +24,9 @@ public:
 private:
     Ui::MainWindow *ui;
 
+    double totalIncome = 0.0;
+    double totalExpense = 0.0;
+
     void handleAddTransaction();
 
     void addTransaction(
@@ -30,6 +35,8 @@ private:
         double amount,
         const std::string& date
     );
+
+    void updateSummary();
 };
 
 #endif
