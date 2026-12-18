@@ -15,6 +15,8 @@ qt_add_executable(CashManager2
         MainWindow.cpp
         MainWindow.h
         Transaction.h
+        TransactionStorage.cpp
+        TransactionStorage.h
         TransactionDialog.cpp
         TransactionDialog.h
         ui/mainwindow.ui

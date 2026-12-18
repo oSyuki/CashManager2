@@ -12,6 +12,8 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    loadTransactions();
+
     connect(
         ui->btnAddTransaction,
         &QPushButton::clicked,
@@ -41,6 +43,18 @@ void MainWindow::addTransaction(
     const std::string& date
 )
 {
+    Transaction transaction;
+
+    transaction.setId(nextTransactionId++);
+    transaction.setDescription(description);
+    transaction.setAmount(amount);
+    transaction.setType(type);
+    transaction.setDate(date);
+
+    transactions.push_back(transaction);
+
+    storage.save(transactions);
+
     if (type == TransactionType::Income) {
         totalIncome += amount;
     } else {
@@ -49,6 +63,16 @@ void MainWindow::addTransaction(
 
     updateSummary();
 
+    displayTransaction(description, type, amount, date);
+}
+
+void MainWindow::displayTransaction(
+    const std::string& description,
+    TransactionType type,
+    double amount,
+    const std::string& date
+)
+{
     ui->tableTransactions->insertRow(0);
 
     QString typeText = (type == TransactionType::Income)
@@ -102,6 +126,40 @@ void MainWindow::updateSummary()
         brazilianLocale.toCurrencyString(balance)
     );
 }
+
+void MainWindow::loadTransactions()
+{
+    transactions = storage.load();
+
+    for (const Transaction& transaction : transactions) {
+        if (transaction.getId() >= nextTransactionId) {
+            nextTransactionId = transaction.getId() + 1;
+        }
+    }
+
+    totalIncome = 0.0;
+    totalExpense = 0.0;
+
+    for (const Transaction& transaction : transactions) {
+        if (transaction.getType() == TransactionType::Income) {
+            totalIncome += transaction.getAmount();
+        } else {
+            totalExpense += transaction.getAmount();
+        }
+    }
+    for (const Transaction& transaction : transactions) {
+        displayTransaction(
+            transaction.getDescription(),
+            transaction.getType(),
+            transaction.getAmount(),
+            transaction.getDate()
+        );
+    };
+
+    updateSummary();
+}
+
+
 
 MainWindow::~MainWindow()
 {

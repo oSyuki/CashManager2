@@ -1,3 +1,4 @@
+
 #ifndef TRANSACTION_H
 #define TRANSACTION_H
 
@@ -10,10 +11,11 @@ enum class TransactionType {
 
 class Transaction {
 private:
-    int id;
+    int id = 0;
     std::string description;
-    double amount;
-    TransactionType type;
+    double amount = 0.0;
+    TransactionType type = TransactionType::Income;
+    std::string date;
 
 public:
     void setId(int id) {
@@ -23,16 +25,43 @@ public:
         this->id = id;
     }
 
-    void setDescription(std::string description) {
+    void setDescription(const std::string& description) {
         this->description = description;
     }
 
-    void setAmount(double value) {
-        if (value <= 0) {
+    void setAmount(double amount) {
+        if (amount <= 0)
             return;
-        }
 
-        amount = value;
+        this->amount = amount;
+    }
+
+    void setType(TransactionType type) {
+        this->type = type;
+    }
+
+    void setDate(const std::string& date) {
+        this->date = date;
+    }
+
+    int getId() const {
+        return id;
+    }
+
+    const std::string& getDescription() const {
+        return description;
+    }
+
+    double getAmount() const {
+        return amount;
+    }
+
+    TransactionType getType() const {
+        return type;
+    }
+
+    const std::string& getDate() const {
+        return date;
     }
 };
 
