@@ -1,8 +1,9 @@
 #include "TransactionDialog.h"
 #include "ui_transactiondialog.h"
+
 #include <QPushButton>
 #include <QMessageBox>
-
+#include <QDate>
 
 TransactionDialog::TransactionDialog(QWidget *parent) : QDialog(parent), ui(new Ui::TransactionDialog) {
     ui->setupUi(this);
@@ -13,6 +14,31 @@ TransactionDialog::TransactionDialog(QWidget *parent) : QDialog(parent), ui(new 
        this,
        &TransactionDialog::handleAddTransaction
     );
+}
+
+TransactionDialog::TransactionDialog(
+    const Transaction& transaction,
+    QWidget *parent
+) : TransactionDialog(parent)
+{
+    ui->txtDescription->setText(
+        QString::fromStdString(transaction.getDescription())
+    );
+
+    ui->cmbType->setCurrentIndex(
+        transaction.getType() == TransactionType::Income ? 0 : 1
+    );
+
+    ui->spnAmount->setValue(transaction.getAmount());
+
+    ui->dateTransaction->setDate(
+        QDate::fromString(
+            QString::fromStdString(transaction.getDate()),
+            "dd/MM/yyyy"
+        )
+    );
+
+    ui->btnAddTransaction->setText("Salvar alterações");
 }
 
 std::string TransactionDialog::getDescription() const

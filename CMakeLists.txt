@@ -21,6 +21,8 @@ qt_add_executable(CashManager2
         TransactionDialog.h
         ui/mainwindow.ui
         ui/TransactionDialog.ui
+        GradientBackground.cpp
+        GradientBackground.h
 )
 
 set_target_properties(CashManager2 PROPERTIES

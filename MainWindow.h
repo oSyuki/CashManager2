@@ -3,13 +3,16 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <string>
+#include <QResizeEvent>
+#include <QShowEvent>
 
 #include "Transaction.h"
 #include "TransactionDialog.h"
+#include "GradientBackground.h"
+#include "TransactionStorage.h"
 
 #include <vector>
-#include "TransactionStorage.h"
+#include <string>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -24,8 +27,14 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+protected:
+    void resizeEvent(QResizeEvent *event) override;
+    void showEvent(QShowEvent *event) override;
+
 private:
     Ui::MainWindow *ui;
+
+    GradientBackground *gradientBackground;
 
     std::vector<Transaction> transactions;
     TransactionStorage storage{"transactions.txt"};
@@ -35,6 +44,8 @@ private:
     double totalExpense = 0.0;
 
     void handleAddTransaction();
+    void handleEditTransaction();
+    void handleRemoveTransaction();
 
     void addTransaction(
         const std::string& description,
@@ -42,12 +53,8 @@ private:
         double amount,
         const std::string& date
     );
-    void displayTransaction(
-        const std::string& description,
-        TransactionType type,
-        double amount,
-        const std::string& date
-    );
+
+    void displayTransaction(const Transaction& transaction);
 
     void updateSummary();
     void loadTransactions();

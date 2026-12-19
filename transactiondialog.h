@@ -1,6 +1,3 @@
-//
-// Created by Admin on 17/12/2026.
-//
 
 #ifndef CASHMANAGER2_TRANSACTIONDIALOG_H
 #define CASHMANAGER2_TRANSACTIONDIALOG_H
@@ -23,7 +20,13 @@ class TransactionDialog : public QDialog {
 public:
     explicit TransactionDialog(QWidget *parent = nullptr);
 
+    TransactionDialog(
+        const Transaction& transaction,
+        QWidget *parent = nullptr
+    );
+
     ~TransactionDialog() override;
+
     std::string getDescription() const;
     TransactionType getType() const;
     double getAmount() const;
@@ -37,5 +40,4 @@ private:
     void handleAddTransaction();
 };
 
-
-#endif //CASHMANAGER2_TRANSACTIONDIALOG_H
+#endif

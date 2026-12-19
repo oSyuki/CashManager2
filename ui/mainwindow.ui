@@ -10,375 +10,850 @@
     <height>716</height>
    </rect>
   </property>
+  <property name="font">
+   <font>
+    <family>Inter</family>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
-  <widget class="QWidget" name="centralwidget">
-   <widget class="QLabel" name="iblTitle">
-    <property name="geometry">
-     <rect>
-      <x>300</x>
-      <y>10</y>
-      <width>271</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <family>Segoe UI Variable Display Semibold</family>
-      <pointsize>22</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">color: #34D399;
+  <widget class="QWidget" name="centralWidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralWidget {
+    background-color: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 1,
+        stop: 0 #0F172A,
+        stop: 0.5 #111D32,
+        stop: 1 #0B1220
+    );
+}</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <item>
+     <widget class="QFrame" name="frameHeader">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>70</width>
+        <height>70</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>Inter</family>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame {
+    background-color: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 0,
+        stop: 0 #102B2A,
+        stop: 0.45 #17243A,
+        stop: 1 #172D46
+    );
+    border: 1px solid #334155;
+    border-radius: 14px;
+}</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <widget class="QFrame" name="frameAppIcon">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>11</y>
+         <width>48</width>
+         <height>48</height>
+        </rect>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>48</width>
+         <height>48</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>48</width>
+         <height>48</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QFrame#frameAppIcon {
+    background-color: #10B981;
+    border-radius: 12px;
+}</string>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::Shape::NoFrame</enum>
+       </property>
+       <property name="frameShadow">
+        <enum>QFrame::Shadow::Raised</enum>
+       </property>
+       <widget class="QLabel" name="lblAppIcon">
+        <property name="geometry">
+         <rect>
+          <x>2</x>
+          <y>7</y>
+          <width>31</width>
+          <height>21</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>25</pointsize>
+          <italic>true</italic>
+          <bold>true</bold>
+          <underline>false</underline>
+          <strikeout>false</strikeout>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: transparent;
+border: none;</string>
+        </property>
+        <property name="text">
+         <string>▣</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="lblAppIcon_2">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>17</y>
+          <width>31</width>
+          <height>21</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>25</pointsize>
+          <italic>true</italic>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: transparent;
+border: none;</string>
+        </property>
+        <property name="text">
+         <string>▣</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QLabel" name="lblVersion">
+       <property name="geometry">
+        <rect>
+         <x>820</x>
+         <y>20</y>
+         <width>41</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>Inter</family>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+    background-color: #064E3B;
+    color: #34D399;
+    border: 1px solid #059669;
+    border-radius: 8px;
+    padding: 4px 10px;
+}</string>
+       </property>
+       <property name="text">
+        <string>2.0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignCenter</set>
+       </property>
+      </widget>
+      <widget class="QLabel" name="iblAppSubtitle">
+       <property name="geometry">
+        <rect>
+         <x>69</x>
+         <y>42</y>
+         <width>221</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>Inter ExtraLight</family>
+         <pointsize>8</pointsize>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: #9CA3AF;
+font-weight: bold;
+letter-spacing: 1.5px;
+background-color: transparent;
+border: none;</string>
+       </property>
+       <property name="text">
+        <string>FINANCIAL CONTROL CENTER</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lblAppName">
+       <property name="geometry">
+        <rect>
+         <x>67</x>
+         <y>6</y>
+         <width>211</width>
+         <height>38</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>Inter</family>
+         <pointsize>22</pointsize>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: #F9FAFB;
 font-size: 22pt;
-font-weight: bold;</string>
-    </property>
-    <property name="text">
-     <string>Cash Manager 2.0</string>
-    </property>
-   </widget>
-   <widget class="QTableWidget" name="tableTransactions">
-    <property name="geometry">
-     <rect>
-      <x>130</x>
-      <y>240</y>
-      <width>621</width>
-      <height>211</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QHeaderView::section {
-    background-color: #1E293B;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+       </property>
+       <property name="text">
+        <string>CashManager</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,1,1">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <property name="leftMargin">
+       <number>20</number>
+      </property>
+      <property name="topMargin">
+       <number>20</number>
+      </property>
+      <property name="rightMargin">
+       <number>20</number>
+      </property>
+      <property name="bottomMargin">
+       <number>20</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="frameBalance">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>90</width>
+          <height>90</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #1E293B;
+border: 1px solid #60A5FA;
+border-radius: 16px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="LblBalanceTitle">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>8</y>
+           <width>81</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #60A5FA;
+font-size: 10pt;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+         </property>
+         <property name="text">
+          <string>Saldo Total</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lblBalanceValue">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>37</y>
+           <width>181</width>
+           <height>40</height>
+          </rect>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>40</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>20</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #60A5FA;
+font-size: 20pt;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+         </property>
+         <property name="text">
+          <string>R$ 0,00</string>
+         </property>
+         <property name="wordWrap">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frameIncome">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>90</width>
+          <height>90</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #1E293B;
+border: 1px solid #34D399;
+border-radius: 16px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="lblIncomeTitle">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>8</y>
+           <width>71</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #34D399;
+font-size: 10pt;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+         </property>
+         <property name="text">
+          <string>Receitas</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lblIncomeValue">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>37</y>
+           <width>181</width>
+           <height>40</height>
+          </rect>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>40</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>20</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #34D399;
+font-size: 20pt;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+         </property>
+         <property name="text">
+          <string>R$ 0,00</string>
+         </property>
+         <property name="wordWrap">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frameExpense">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>90</width>
+          <height>90</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #1E293B;
+border: 1px solid #FB7185;
+border-radius: 16px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="lblExpenseValue">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>37</y>
+           <width>181</width>
+           <height>38</height>
+          </rect>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>20</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #FB7185;
+font-size: 20pt;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+         </property>
+         <property name="text">
+          <string>R$ 0,00</string>
+         </property>
+         <property name="wordWrap">
+          <bool>false</bool>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lblExpenseTitle">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>8</y>
+           <width>71</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #FB7185;
+font-size: 10pt;
+font-weight: bold;
+background-color: transparent;
+border: none;</string>
+         </property>
+         <property name="text">
+          <string>Despesas</string>
+         </property>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameTableBorder">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>300</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame {
+    background: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 1,
+        stop: 0 #34D399,
+        stop: 0.35 #60A5FA,
+        stop: 0.70 #FB7185,
+        stop: 1 #64748B
+    );
+    border-radius: 10px;
+}</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="leftMargin">
+        <number>1</number>
+       </property>
+       <property name="topMargin">
+        <number>1</number>
+       </property>
+       <property name="rightMargin">
+        <number>1</number>
+       </property>
+       <property name="bottomMargin">
+        <number>1</number>
+       </property>
+       <item>
+        <widget class="QTableWidget" name="tableTransactions">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>280</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>10</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QHeaderView::section {
+    background-color: transparent;
     color: #94A3B8;
     border: none;
     border-bottom: 1px solid #334155;
-    padding: 10px;
-    font-size: 10pt;
-    font-weight: bold;
+    padding: 12px 10px;
+    font-family: &quot;Inter&quot;;
+    font-size: 9pt;
+    font-weight: 600;
+}
+
+QHeaderView {
+    background-color: transparent;
+    border: none;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
 }
 
 QTableWidget {
     background-color: #0F172A;
     alternate-background-color: #172033;
     color: #E2E8F0;
-    gridline-color: #263449;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    selection-background-color: #1D4ED8;
+    gridline-color: transparent;
+    border: none;
+    border-radius: 10px;
+    selection-background-color: #1E3A5F;
     selection-color: #FFFFFF;
 }
-</string>
-    </property>
-    <property name="editTriggers">
-     <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
-    </property>
-    <property name="alternatingRowColors">
-     <bool>true</bool>
-    </property>
-    <property name="selectionBehavior">
-     <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
-    </property>
-    <attribute name="horizontalHeaderDefaultSectionSize">
-     <number>120</number>
-    </attribute>
-    <attribute name="horizontalHeaderHighlightSections">
-     <bool>false</bool>
-    </attribute>
-    <attribute name="horizontalHeaderStretchLastSection">
-     <bool>true</bool>
-    </attribute>
-    <column>
-     <property name="text">
-      <string>Descrição</string>
-     </property>
-    </column>
-    <column>
-     <property name="text">
-      <string>Tipo</string>
-     </property>
-    </column>
-    <column>
-     <property name="text">
-      <string>Valor</string>
-     </property>
-    </column>
-    <column>
-     <property name="text">
-      <string>Data</string>
-     </property>
-    </column>
-   </widget>
-   <widget class="QWidget" name="layoutWidget">
-    <property name="geometry">
-     <rect>
-      <x>120</x>
-      <y>140</y>
-      <width>641</width>
-      <height>101</height>
-     </rect>
-    </property>
-    <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,1,1">
-     <property name="spacing">
-      <number>12</number>
-     </property>
-     <property name="leftMargin">
-      <number>8</number>
-     </property>
-     <property name="topMargin">
-      <number>8</number>
-     </property>
-     <property name="rightMargin">
-      <number>8</number>
-     </property>
-     <property name="bottomMargin">
-      <number>8</number>
-     </property>
-     <item>
-      <widget class="QFrame" name="frameBalance">
-       <property name="styleSheet">
-        <string notr="true">QFrame#frameBalance {
-    background-color: #1E293B;
-    border: 1px solid #334155;
-    border-radius: 12px;
-}</string>
-       </property>
-       <property name="frameShape">
-        <enum>QFrame::Shape::StyledPanel</enum>
-       </property>
-       <property name="frameShadow">
-        <enum>QFrame::Shadow::Raised</enum>
-       </property>
-       <widget class="QLabel" name="LblBalanceTitle">
-        <property name="geometry">
-         <rect>
-          <x>8</x>
-          <y>8</y>
-          <width>69</width>
-          <height>17</height>
-         </rect>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">color: #60A5FA;
-font-size: 10pt;
-font-weight: bold;</string>
-        </property>
-        <property name="text">
-         <string>Saldo Total</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblBalanceValue">
-        <property name="geometry">
-         <rect>
-          <x>8</x>
-          <y>37</y>
-          <width>181</width>
-          <height>40</height>
-         </rect>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>40</width>
-          <height>40</height>
-         </size>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">color: #60A5FA;
-font-size: 22pt;
-font-weight: bold;</string>
-        </property>
-        <property name="text">
-         <string>R$ 0,00</string>
-        </property>
-        <property name="wordWrap">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </widget>
-     </item>
-     <item>
-      <widget class="QFrame" name="frameIncome">
-       <property name="styleSheet">
-        <string notr="true">QFrame#frameIncome {
-    background-color: #142C28;
-    border: 1px solid #245B49;
-    border-radius: 12px;
-}</string>
-       </property>
-       <property name="frameShape">
-        <enum>QFrame::Shape::StyledPanel</enum>
-       </property>
-       <property name="frameShadow">
-        <enum>QFrame::Shadow::Raised</enum>
-       </property>
-       <widget class="QLabel" name="lblIncomeTitle">
-        <property name="geometry">
-         <rect>
-          <x>8</x>
-          <y>8</y>
-          <width>50</width>
-          <height>17</height>
-         </rect>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">color: #34D399;
-font-size: 10pt;
-font-weight: bold;</string>
-        </property>
-        <property name="text">
-         <string>Receitas</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblIncomeValue">
-        <property name="geometry">
-         <rect>
-          <x>8</x>
-          <y>37</y>
-          <width>181</width>
-          <height>40</height>
-         </rect>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>40</width>
-          <height>40</height>
-         </size>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">color: #34D399;
-font-size: 22pt;
-font-weight: bold;</string>
-        </property>
-        <property name="text">
-         <string>R$ 0,00</string>
-        </property>
-        <property name="wordWrap">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </widget>
-     </item>
-     <item>
-      <widget class="QFrame" name="frameExpense">
-       <property name="styleSheet">
-        <string notr="true">QFrame#frameExpense {
-    background-color: #302126;
-    border: 1px solid #63343D;
-    border-radius: 12px;
-}</string>
-       </property>
-       <property name="frameShape">
-        <enum>QFrame::Shape::StyledPanel</enum>
-       </property>
-       <property name="frameShadow">
-        <enum>QFrame::Shadow::Raised</enum>
-       </property>
-       <widget class="QLabel" name="lblExpenseValue">
-        <property name="geometry">
-         <rect>
-          <x>8</x>
-          <y>37</y>
-          <width>181</width>
-          <height>38</height>
-         </rect>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">color: #FB7185;
-font-size: 22pt;
-font-weight: bold;</string>
-        </property>
-        <property name="text">
-         <string>R$ 0,00</string>
-        </property>
-        <property name="wordWrap">
-         <bool>false</bool>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblExpenseTitle">
-        <property name="geometry">
-         <rect>
-          <x>8</x>
-          <y>8</y>
-          <width>57</width>
-          <height>17</height>
-         </rect>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">color: #FB7185;
-font-size: 10pt;
-font-weight: bold;</string>
-        </property>
-        <property name="text">
-         <string>Despesas</string>
-        </property>
-       </widget>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-   <widget class="QPushButton" name="btnAddTransaction">
-    <property name="geometry">
-     <rect>
-      <x>350</x>
-      <y>470</y>
-      <width>151</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QPushButton {
-    background-color: #2563EB;
-    color: #FFFFFF;
+
+QTableWidget::item {
+    padding: 8px;
     border: none;
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 10pt;
-    font-weight: bold;
+}
+
+QTableWidget::item:selected {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+}
+border: none;
+border-radius: 10px;</string>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+         </property>
+         <property name="showGrid">
+          <bool>false</bool>
+         </property>
+         <attribute name="horizontalHeaderDefaultSectionSize">
+          <number>120</number>
+         </attribute>
+         <attribute name="horizontalHeaderHighlightSections">
+          <bool>false</bool>
+         </attribute>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <attribute name="verticalHeaderHighlightSections">
+          <bool>false</bool>
+         </attribute>
+         <attribute name="verticalHeaderStretchLastSection">
+          <bool>false</bool>
+         </attribute>
+         <column>
+          <property name="text">
+           <string>Descrição</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Tipo</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Valor</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Data</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item alignment="Qt::AlignmentFlag::AlignHCenter">
+     <widget class="QWidget" name="frameTransactionActions" native="true">
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <widget class="QPushButton" name="btnEditTransaction">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>180</width>
+           <height>36</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton#btnEditTransaction {
+
+    background-color: #3B82F6;
+
+    color: #000000;
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 10px 18px;
+
+}
+
+QPushButton#btnEditTransaction:hover {
+
+    background-color: #60A5FA;
+
+}
+
+QPushButton#btnEditTransaction:pressed {
+
+    background-color: #2563EB;
+
+}</string>
+         </property>
+         <property name="text">
+          <string>Editar Transação</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnAddTransaction">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>241</width>
+           <height>36</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>241</width>
+           <height>36</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Inter</family>
+           <pointsize>10</pointsize>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::LayoutDirection::LeftToRight</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #10B981;
+    color: #052E24;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
 }
 
 QPushButton:hover {
-    background-color: #3B82F6;
+    background-color: #34D399;
 }
 
 QPushButton:pressed {
-    background-color: #1D4ED8;
+    background-color: #059669;
 }</string>
-    </property>
-    <property name="text">
-     <string>Adicionar transação</string>
-    </property>
-   </widget>
-   <zorder>layoutWidget</zorder>
-   <zorder>iblTitle</zorder>
-   <zorder>tableTransactions</zorder>
-   <zorder>btnAddTransaction</zorder>
-  </widget>
-  <widget class="QMenuBar" name="menubar">
-   <widget class="QMenu" name="menuCash_Manager_2_0">
-    <property name="title">
-     <string>Cash Manager 2.0</string>
-    </property>
-   </widget>
-   <addaction name="menuCash_Manager_2_0"/>
+         </property>
+         <property name="text">
+          <string>Adicionar transação</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnRemoveTransaction">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>180</width>
+           <height>36</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton#btnRemoveTransaction {
+    background-color: #FB7185;
+    color: #000000;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+}
+
+QPushButton#btnRemoveTransaction:hover {
+    background-color: #F87171;
+}
+
+QPushButton#btnRemoveTransaction:pressed {
+    background-color: #DC2626;
+}</string>
+         </property>
+         <property name="text">
+          <string>Excluir transação</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
