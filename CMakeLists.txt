@@ -23,6 +23,10 @@ qt_add_executable(CashManager2
         ui/TransactionDialog.ui
         GradientBackground.cpp
         GradientBackground.h
+        InstallmentPlan.cpp
+        InstallmentPlan.h
+        PaymentFrequency.cpp
+        PaymentFrequency.h
 )
 
 set_target_properties(CashManager2 PROPERTIES
