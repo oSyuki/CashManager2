@@ -47,6 +47,7 @@ private:
     void handleEditTransaction();
     void handleRemoveTransaction();
 
+
     void addTransaction(
         const std::string& description,
         TransactionType type,
@@ -58,6 +59,7 @@ private:
 
     void updateSummary();
     void loadTransactions();
+    void refreshTransactionsView();
 };
 
 #endif

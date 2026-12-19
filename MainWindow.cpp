@@ -189,6 +189,26 @@ void MainWindow::displayTransaction(const Transaction& transaction)
     );
 }
 
+void MainWindow::refreshTransactionsView()
+{
+    totalIncome = 0.0;
+    totalExpense = 0.0;
+
+    ui->tableTransactions->setRowCount(0);
+
+    for (const Transaction& transaction : transactions) {
+        if (transaction.getType() == TransactionType::Income) {
+            totalIncome += transaction.getAmount();
+        } else {
+            totalExpense += transaction.getAmount();
+        }
+
+        displayTransaction(transaction);
+    }
+
+    updateSummary();
+}
+
 void MainWindow::updateSummary()
 {
     const QLocale brazilianLocale(
@@ -221,22 +241,7 @@ void MainWindow::loadTransactions()
         }
     }
 
-    totalIncome = 0.0;
-    totalExpense = 0.0;
-
-    for (const Transaction& transaction : transactions) {
-        if (transaction.getType() == TransactionType::Income) {
-            totalIncome += transaction.getAmount();
-        } else {
-            totalExpense += transaction.getAmount();
-        }
-    }
-
-    for (const Transaction& transaction : transactions) {
-        displayTransaction(transaction);
-    }
-
-    updateSummary();
+    refreshTransactionsView();
 }
 
 void MainWindow::handleEditTransaction()
@@ -286,23 +291,7 @@ void MainWindow::handleEditTransaction()
     it->setDate(dialog.getDate());
 
     storage.save(transactions);
-
-    totalIncome = 0.0;
-    totalExpense = 0.0;
-
-    ui->tableTransactions->setRowCount(0);
-
-    for (const Transaction& transaction : transactions) {
-        if (transaction.getType() == TransactionType::Income) {
-            totalIncome += transaction.getAmount();
-        } else {
-            totalExpense += transaction.getAmount();
-        }
-
-        displayTransaction(transaction);
-    }
-
-    updateSummary();
+    refreshTransactionsView();
 }
 
 void MainWindow::handleRemoveTransaction()
@@ -356,23 +345,7 @@ void MainWindow::handleRemoveTransaction()
     transactions.erase(it);
 
     storage.save(transactions);
-
-    totalIncome = 0.0;
-    totalExpense = 0.0;
-
-    ui->tableTransactions->setRowCount(0);
-
-    for (const Transaction& transaction : transactions) {
-        if (transaction.getType() == TransactionType::Income) {
-            totalIncome += transaction.getAmount();
-        } else {
-            totalExpense += transaction.getAmount();
-        }
-
-        displayTransaction(transaction);
-    }
-
-    updateSummary();
+    refreshTransactionsView();
 }
 
 MainWindow::~MainWindow()
